@@ -230,9 +230,9 @@
                             :th-attrs="(column) => ({scope:'col'})">
               {{ props.row.data.sampleDescription }}
             </b-table-column>
-            <b-table-column field="data.additionalInfo.obsUnitID" label="ObsUnitID" v-slot="props"
+            <b-table-column field="data.observationUnitDbId" label="ObsUnitID" v-slot="props"
                             :th-attrs="(column) => ({scope:'col'})">
-              {{ props.row.data.additionalInfo.obsUnitID }}
+              {{ props.row.data.observationUnitDbId }}
             </b-table-column>
             <template v-slot:emptyMessage>
               <p class="has-text-weight-bold">
