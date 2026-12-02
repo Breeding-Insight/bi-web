@@ -351,6 +351,20 @@ export default class ProgramUsersTable extends Vue {
     // if we found a system user by email in checkExistingUserByEmail then system user exists
     const systemUserExisted = this.newUser.id !== undefined;
 
+    if (systemUserExisted) {
+      //If the user is an inactive user in the program, need to re-activate through PUT instead
+      if (this.newUser.active === false){
+        //TODO retrieve user name so update message is correct
+        //this.newUser.name = "something";
+        this.updateUser(this.newUser);
+
+        //TODO have window close properly
+
+        this.newUserFormState.bus.$emit(DataFormEventBusHandler.SAVE_COMPLETE_EVENT);
+        return;
+      }
+    }
+
     ProgramUserService.create(this.newUser).then((user: ProgramUser) => {
       this.paginationController.updatePage(1);
       this.paginationController.updateOnAdd();
@@ -394,6 +408,13 @@ export default class ProgramUsersTable extends Vue {
       // email exists
       if (users.length === 1) {
         user.id = users[0].id;
+        //Assess if user already has an inactive role in the program
+        if (users[0].inactiveProgramRoles.length > 0 && this.activeProgram) {
+          let tester = users[0].inactiveProgramRoles.filter(x => x.program.id == this.activeProgram.id);
+          if (tester.length > 0) {
+            user.active = tester[0].active;
+          }
+        }
       }
     } catch (error) {
       // Display error that users cannot be loaded
