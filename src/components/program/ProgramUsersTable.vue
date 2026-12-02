@@ -354,8 +354,6 @@ export default class ProgramUsersTable extends Vue {
     if (systemUserExisted) {
       //If the user is an inactive user in the program, need to re-activate through PUT instead
       if (this.newUser.active === false){
-        //TODO retrieve user name so update message is correct
-        //this.newUser.name = "something";
         this.updateUser(this.newUser);
 
         //Ensure new user form closes
