@@ -321,7 +321,7 @@ export default class ProgramUsersTable extends Vue {
 
     ProgramUserService.update(updatedUser).then((user: any) : any => {
       this.getUsers();
-      this.$emit('show-success-notification', 'Success! ' + updatedUser.name + ' updated.');
+      this.$emit('show-success-notification', 'Success! ' + user.name + ' updated.');
       if(user.email === this.activeUser!.email) return UserService.getUserInfo();
         else return;
     }).then((user: any) => {
@@ -358,7 +358,9 @@ export default class ProgramUsersTable extends Vue {
         //this.newUser.name = "something";
         this.updateUser(this.newUser);
 
-        //TODO have window close properly
+        //Ensure new user form closes
+        this.newUser = new ProgramUser();
+        this.newUserActive = false;
 
         this.newUserFormState.bus.$emit(DataFormEventBusHandler.SAVE_COMPLETE_EVENT);
         return;
