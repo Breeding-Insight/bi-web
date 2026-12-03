@@ -409,10 +409,10 @@ export default class ProgramUsersTable extends Vue {
       if (users.length === 1) {
         user.id = users[0].id;
         //Assess if user already has an inactive role in the program
-        if (users[0].inactiveProgramRoles.length > 0 && this.activeProgram) {
-          let tester = users[0].inactiveProgramRoles.filter(x => x.program.id == this.activeProgram.id);
-          if (tester.length > 0) {
-            user.active = tester[0].active;
+        if (users[0].inactiveProgramRoles && users[0].inactiveProgramRoles.length > 0 && this.activeProgram) {
+          let inactive = users[0].inactiveProgramRoles.filter(x => x.program.id == this.activeProgram.id);
+          if (inactive.length > 0) {
+            user.active = inactive[0].active;
           }
         }
       }
