@@ -22,8 +22,8 @@
         <h1 class="title has-text-danger">Not Authorized</h1>
         <p class="has-text-dark">
           You are not authorized to access this resource. Verify your login credentials, and if the issue persists
-          <a class="customize-for-accessibility" href="#!">contact your breeding program leader</a> or
-          <a class="customize-for-accessibility" href="#!">DeltaBreed support</a>.
+          contact your breeding program leader or
+          <a class="customize-for-accessibility" href="https://breedinginsight.atlassian.net/servicedesk/customer/portals">DeltaBreed support</a>.
         </p>
         <router-link v-bind:to="{name:'home'}" v-bind:replace="true">
           Return to Home Page
