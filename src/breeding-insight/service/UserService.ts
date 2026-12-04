@@ -182,7 +182,8 @@ export class UserService {
         let users = biResponse.result.data.map((user: any) => {
           const role: Role | undefined = this.parseSystemRoles(user.systemRoles);
           const programRoles: ProgramUser[] | undefined = this.parseProgramRoles(user.programRoles);
-          return new User(user.id, user.name, user.orcid, user.email, role, programRoles);
+          const inactiveProgramRoles: ProgramUser[] | undefined = this.parseProgramRoles(user.programRoles, false);
+          return new User(user.id, user.name, user.orcid, user.email, role, programRoles, inactiveProgramRoles);
         });
 
         resolve([users, biResponse.metadata]);
@@ -233,7 +234,7 @@ export class UserService {
     return undefined;
   }
 
-  private static parseProgramRoles(programRoleResponse: any[]): ProgramUser[] | undefined {
+  private static parseProgramRoles(programRoleResponse: any[], isActive=true): ProgramUser[] | undefined {
 
     if (programRoleResponse && programRoleResponse.length > 0) {
 
@@ -244,7 +245,9 @@ export class UserService {
         const programResponse: any = programRole.program;
         let program: Program | undefined;
         if (programResponse){
-          if (programResponse.id && programResponse.name){
+          //Determines if retrieving a list of active or inactive programs
+          let activeFilter = isActive ? programRole.active : !programRole.active;
+          if (programResponse.id && programResponse.name && activeFilter){
             program = new Program(programResponse.id, programResponse.name);
           }
         }
