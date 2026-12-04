@@ -321,7 +321,7 @@ export default class ProgramUsersTable extends Vue {
 
     ProgramUserService.update(updatedUser).then((user: any) : any => {
       this.getUsers();
-      this.$emit('show-success-notification', 'Success! ' + updatedUser.name + ' updated.');
+      this.$emit('show-success-notification', 'Success! ' + user.name + ' updated.');
       if(user.email === this.activeUser!.email) return UserService.getUserInfo();
         else return;
     }).then((user: any) => {
@@ -350,6 +350,20 @@ export default class ProgramUsersTable extends Vue {
 
     // if we found a system user by email in checkExistingUserByEmail then system user exists
     const systemUserExisted = this.newUser.id !== undefined;
+
+    if (systemUserExisted) {
+      //If the user is an inactive user in the program, need to re-activate through PUT instead
+      if (this.newUser.active === false){
+        this.updateUser(this.newUser);
+
+        //Ensure new user form closes
+        this.newUser = new ProgramUser();
+        this.newUserActive = false;
+
+        this.newUserFormState.bus.$emit(DataFormEventBusHandler.SAVE_COMPLETE_EVENT);
+        return;
+      }
+    }
 
     ProgramUserService.create(this.newUser).then((user: ProgramUser) => {
       this.paginationController.updatePage(1);
@@ -394,6 +408,13 @@ export default class ProgramUsersTable extends Vue {
       // email exists
       if (users.length === 1) {
         user.id = users[0].id;
+        //Assess if user already has an inactive role in the program
+        if (users[0].inactiveProgramRoles && users[0].inactiveProgramRoles.length > 0 && this.activeProgram) {
+          let inactive = users[0].inactiveProgramRoles.filter(x => x.program.id == this.activeProgram.id);
+          if (inactive.length > 0) {
+            user.active = inactive[0].active;
+          }
+        }
       }
     } catch (error) {
       // Display error that users cannot be loaded

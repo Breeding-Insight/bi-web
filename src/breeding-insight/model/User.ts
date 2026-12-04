@@ -26,9 +26,10 @@ export class User {
   roleId?: string;
   roleName?: string;
   programRoles?: ProgramUser[];
+  inactiveProgramRoles?: ProgramUser[];
   programList?: string;
 
-  constructor(id?:string, name?: string, orcid?: string, email?: string, role?: Role, programRoles?: ProgramUser[]) {
+  constructor(id?:string, name?: string, orcid?: string, email?: string, role?: Role, programRoles?: ProgramUser[], inactiveProgramRoles?: ProgramUser[]) {
     this.id = id;
     this.name = name;
     this.orcid = orcid;
@@ -38,6 +39,7 @@ export class User {
       this.roleName = role.name;
     }
     this.programRoles = programRoles;
+    this.inactiveProgramRoles = inactiveProgramRoles;
     this.programList = this.programRoles ? this.programRoles.map((x) =>  x.program ? x.program.name : '').join(", ") : "";
   }
 
