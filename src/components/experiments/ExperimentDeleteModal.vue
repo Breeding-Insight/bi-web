@@ -90,6 +90,11 @@ export default class ExperimentDeleteModal extends Vue {
       } catch (error) {
         // Handle any errors that might occur during the async operation
         console.error('Error while trying to delete experiment:', error);
+
+        if (error.response && error.response.status === 405 && error.response.data) {
+          this.$emit('show-error-notification', error.response.data);
+          return;
+        }
         // Optionally emit an error event or handle the error in some way
         this.$emit('show-error-notification', `Error while trying to delete experiment`);
       }
