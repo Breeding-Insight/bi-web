@@ -7,18 +7,18 @@
         v-on:show-error-notification="$emit('show-error-notification', $event)"
         backend-sorting
         backend-filtering
-        v-bind:default-sort="entryNumberVisible ? [fieldMap['importEntryNumber'], 'ASC'] : [fieldMap['accessionNumber'], 'DESC']"
+        v-bind:default-sort="entryNumberVisible ? [fieldMap['listEntryNumber'], 'ASC'] : [fieldMap['accessionNumber'], 'DESC']"
         v-on:sort="setSort"
         v-on:search="initSearch"
         v-bind:search-debounce="400"
         v-bind:is-show-all-enabled="false"
     >
-      <b-table-column v-if="entryNumberVisible" field="importEntryNumber" label="Entry Number" sortable v-slot="props" :th-attrs="(column) => ({scope:'col'})" searchable>
+      <b-table-column v-if="entryNumberVisible" field="listEntryNumber" label="Entry Number" sortable v-slot="props" :th-attrs="(column) => ({scope:'col'})" searchable>
         {{ GermplasmUtils.getEntryNumber(props.row.data, referenceId) }}
       </b-table-column>
       <b-table-column field="accessionNumber" label="GID" sortable v-slot="props" :th-attrs="(column) => ({scope:'col'})" searchable>
         <GermplasmLink
-            v-bind:germplasmUUID="BrAPIUtils.getBreedingInsightId(props.row.data.externalReferences)"
+            v-bind:germplasmUUID="props.row.data.germplasmDbId"
             v-bind:germplasmGID="props.row.data.accessionNumber"
         >
         </GermplasmLink>
@@ -57,7 +57,7 @@
         {{ props.row.data.additionalInfo.createdBy.userName }}
       </b-table-column>
       <b-table-column v-slot="props" :th-attrs="(column) => ({scope:'col'})">
-        <router-link v-bind:to="{name: 'germplasm-details', params: {programId: activeProgram.id, germplasmId: BrAPIUtils.getBreedingInsightId(props.row.data.externalReferences)}}">
+        <router-link v-bind:to="{name: 'germplasm-details', params: {programId: activeProgram.id, germplasmId: props.row.data.germplasmDbId}}">
           Show Details
         </router-link>
       </b-table-column>
@@ -130,7 +130,7 @@ export default class GermplasmTable extends Vue {
   private germplasmCallStack?: CallStack;
 
   private fieldMap: any = {
-    'importEntryNumber': GermplasmSortField.ImportEntryNumber,
+    'listEntryNumber': GermplasmSortField.ListEntryNumber,
     'accessionNumber': GermplasmSortField.AccessionNumber,
     'defaultDisplayName' : GermplasmSortField.DefaultDisplayName,
     'breedingMethod': GermplasmSortField.BreedingMethod,

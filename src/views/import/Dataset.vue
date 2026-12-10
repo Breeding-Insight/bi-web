@@ -77,7 +77,10 @@
             :th-attrs="() => ({scope:'col'})"
             :custom-search="(props, filterString) => exactSearchGID(props, filterString)"
         >
-          {{ props.row.data.gid }}
+          <GermplasmLink v-if="$ability.can('access', 'Germplasm')" v-bind:germplasmGID="props.row.data.gid"></GermplasmLink>
+          <div v-else>
+            {{props.row.data.gid}}
+          </div>
         </b-table-column>
         <b-table-column
           v-slot="props"
@@ -320,9 +323,11 @@ import {BrAPIService, BrAPIType} from '@/breeding-insight/service/BrAPIService';
 import {SortOrder} from "@/breeding-insight/model/Sort";
 import {DatasetMetadata} from "@/breeding-insight/model/DatasetMetadata";
 import {StringFormatters} from "@/breeding-insight/utils/StringFormatters";
+import GermplasmLink from "@/components/germplasm/GermplasmLink.vue";
 
 @Component({
   components: {
+    GermplasmLink,
     ExpandableTable,
     ProgressBar
   },
@@ -510,13 +515,13 @@ export default class Dataset extends ProgramsBase {
 
       if(!this.isSubEntity){
         datasetTableRow.expUnitId = this.removeUnique(unit.observationUnitName);
-        datasetTableRow.obsUnitId = BrAPIUtils.getBreedingInsightId(unit.externalReferences, "/observationunits");
+        datasetTableRow.obsUnitId = unit.observationUnitDbId;
       } else {
         let parentObsInfo = unit.observationUnitPosition.observationLevelRelationships.find((val) => val.levelOrder === 0);
         if (parentObsInfo) datasetTableRow.obsUnitId = this.removeUnique(parentObsInfo.levelCode);
         datasetTableRow.expUnitId = unit.additionalInfo.expUnitID;
         datasetTableRow.subExpUnitId = this.removeUnique(unit.observationUnitName);
-        datasetTableRow.subObsUnitId = BrAPIUtils.getBreedingInsightId(unit.externalReferences, "/observationunits");
+        datasetTableRow.subObsUnitId = unit.observationUnitDbId;
       }
 
       // Env Year
