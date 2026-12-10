@@ -24,7 +24,6 @@ import {ProgramSort, ProgramSortField, SortOrder} from "@/breeding-insight/model
 
 export class ProgramService {
 
-  static unsupportedBrapiUrl : string = 'BrAPI URL specified is not supported';
   static errorCreatingProgram : string = 'Error creating program';
   static duplicateProgramName: string = 'A program with the same name already exists';
   static duplicateProgramKey: string = 'A program with the same key already exists';
@@ -46,8 +45,6 @@ export class ProgramService {
             error['errorMessage'] = this.duplicateProgramName;
           } else if (error.response && error.response.status === 409 && error.response.statusText === ProgramService.PROGRAM_KEY_IN_USE) {
             error['errorMessage'] = this.duplicateProgramKey;
-          } else if (error.response && error.response.status === 422) {
-            error['errorMessage'] = this.unsupportedBrapiUrl;
           } else {
             error['errorMessage'] = this.errorCreatingProgram;
           }
