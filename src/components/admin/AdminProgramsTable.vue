@@ -100,21 +100,6 @@
             />
           </div>
         </div>
-        <div class="columns">
-          <div class="column">
-            <label class="checkbox">
-              <input type="checkbox" id="checkbox" v-model="customBrapi">
-              Specify custom program data storage location
-            </label>
-            <BasicInputField v-if="customBrapi"
-                v-model="newProgram.brapiUrl"
-                v-bind:validations="validations.brapiUrl"
-                v-bind:server-validations="serverError"
-                v-bind:field-name="'BrAPI URL'"
-                v-bind:field-help="'URL of BrAPI service where data will be stored, ex: https://test-server.brapi.org. If left blank, system default will be used.'"
-            />
-          </div>
-        </div>
       </template>
     </NewDataForm>
 
@@ -150,9 +135,6 @@
       </b-table-column>
       <b-table-column field="data.numUsers" label="# Users" sortable v-slot="props" :th-attrs="(column) => ({scope:'col'})">
         {{ props.row.data.numUsers }}
-      </b-table-column>
-      <b-table-column field="data.brapiUrl" label="BrAPI URL" sortable v-slot="props" :th-attrs="(column) => ({scope:'col'})">
-        {{ props.row.data.brapiUrl }}
       </b-table-column>
       <template v-slot:edit="{editData, validations}">
         <div class="columns">
@@ -204,9 +186,6 @@
   import {EventBus} from "@/util/event-bus";
   import {PaginationQuery} from "@/breeding-insight/model/PaginationQuery";
   import { DataFormEventBusHandler } from '@/components/forms/DataFormEventBusHandler';
-  import { helpers } from 'vuelidate/lib/validators'
-  import { isWebUri } from 'valid-url'
-  import { FieldError } from '@/breeding-insight/model/errors/FieldError';
   import ExpandableTable from "@/components/tables/expandableTable/ExpandableTable.vue";
   import {
     DEACTIVATE_ALL_NOTIFICATIONS,
@@ -214,12 +193,6 @@
   import {UPDATE_PROGRAM_SORT} from "@/store/sorting/mutation-types";
   import {ProgramSort, ProgramSortField, Sort, SortOrder, UserSort, UserSortField} from "@/breeding-insight/model/Sort";
   import {PaginationController} from "@/breeding-insight/model/view_models/PaginationController";
-
-  // create custom validation to handle cases default url validation doesn't
-  const url = helpers.withParams(
-      { type: 'url' },
-      (value: any) => !helpers.req(value) || !!isWebUri(value)
-  )
 
 @Component({
   mixins: [validationMixin],
@@ -264,21 +237,8 @@ export default class AdminProgramsTable extends Vue {
 
   private programName: string = "Program Name";
 
-  private customBrapi: boolean = false;
-
-  private serverError: FieldError[] = [];
-
   private programSort!: ProgramSort;
   private updateSort!: (sort: ProgramSort) => void;
-
-  // reset brapiUrl if checkbox toggled back off
-  @Watch('customBrapi', {immediate: true})
-  onCustomBrapiChanged(newVal: boolean) {
-    if (newVal == false) {
-      this.newProgram.brapiUrl = undefined;
-      this.serverError = [];
-    }
-  }
 
   //Auto-capitalize Program Key upon change
   @Watch('newProgram.key', {immediate: true})
@@ -291,7 +251,6 @@ export default class AdminProgramsTable extends Vue {
   programValidations = {
     name: {required},
     speciesId: {required},
-    brapiUrl: {url},
     key: {
       required,
       minLength: minLength(2),
@@ -320,8 +279,7 @@ export default class AdminProgramsTable extends Vue {
       'data.name': ProgramSortField.Name,
       'data.key' : ProgramSortField.Key,
       'data.species': ProgramSortField.SpeciesName,
-      'data.numUsers': ProgramSortField.NumUsers,
-      'data.brapiUrl': ProgramSortField.BrapiUrl
+      'data.numUsers': ProgramSortField.NumUsers
     };
 
     if (field in fieldMap) {
@@ -401,13 +359,8 @@ export default class AdminProgramsTable extends Vue {
       this.getPrograms();
       this.$emit('show-success-notification', 'Success! ' + this.newProgram.name + ' added.');
       this.newProgramActive = false;
-      this.customBrapi = false;
       this.newProgram = new Program();
     }).catch((error) => {
-      this.serverError = [];
-      if (error.response.status === 422) {
-        this.serverError.push(new FieldError("brapiUrl", error.errorMessage, "UNPROCESSABLE", 422));
-      }
       this.$emit('show-error-notification', error.errorMessage);
     }).finally(() => {
       this.newLocationFormState.bus.$emit(DataFormEventBusHandler.SAVE_COMPLETE_EVENT);
@@ -419,7 +372,6 @@ export default class AdminProgramsTable extends Vue {
   cancelNewProgram() {
     this.newProgram = new Program();
     this.newProgramActive = false;
-    this.customBrapi = false;
   }
 
   displayWarning(program: Program) {
