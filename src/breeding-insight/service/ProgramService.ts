@@ -37,7 +37,7 @@ export class ProgramService {
       if (program.id === undefined) {
         ProgramDAO.create(program).then((biResponse) => {
           const result: any = biResponse.result;
-          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
           resolve(newProgram);
 
         }).catch((error) => {
@@ -65,7 +65,7 @@ export class ProgramService {
       if (program.id) {
         ProgramDAO.update(program.id, program).then((biResponse) => {
           const result: any = biResponse.result;
-          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
           resolve(newProgram);
 
         }).catch((error) => reject(error));
@@ -103,7 +103,7 @@ export class ProgramService {
 
         // Parse our programs into the vue programs param
         programs = biResponse.result.data.map((program: any) => {
-          return new Program(program.id, program.name, program.species.id, program.numUsers, program.brapiUrl, program.key);
+          return new Program(program.id, program.name, program.species.id, program.numUsers, program.key);
         });
 
         resolve([programs, biResponse.metadata]);
@@ -122,7 +122,7 @@ export class ProgramService {
 
       ProgramDAO.getOne(programId).then((biResponse) => {
         const result = biResponse.result;
-        const program = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+        const program = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
         resolve(program);
       }).catch((error) => reject(error));
 

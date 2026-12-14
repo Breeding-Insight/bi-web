@@ -73,7 +73,7 @@
       v-on:show-error-notification="$emit('show-error-notification', $event)"
     >
       <template v-slot="validations">
-        <div class="columns mb-0">
+        <div class="columns">
           <div class="column is-one-half">
             <BasicInputField
               v-model="newProgram.name"
