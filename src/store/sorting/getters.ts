@@ -109,8 +109,7 @@ export const getters: GetterTree<SortState, RootState> = {
             [ProgramSortField.Name]: 'data.name',
             [ProgramSortField.Key]: 'data.key',
             [ProgramSortField.SpeciesName]: 'data.species',
-            [ProgramSortField.NumUsers]: 'data.numUsers',
-            [ProgramSortField.BrapiUrl]: 'data.brapiUrl'
+            [ProgramSortField.NumUsers]: 'data.numUsers'
         };
         return fieldMap[state.programSort.field];
     },

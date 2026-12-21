@@ -142,7 +142,6 @@ export enum ProgramSortField {
   Objective = 'objective',
   DocumentationUrl = 'documentationUrl',
   Active = 'active',
-  BrapiUrl = 'brapiUrl',
   NumUsers = 'numUsers',
   SpeciesId = 'speciesId',
   SpeciesName = 'speciesName'

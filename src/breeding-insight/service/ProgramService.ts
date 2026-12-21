@@ -24,7 +24,6 @@ import {ProgramSort, ProgramSortField, SortOrder} from "@/breeding-insight/model
 
 export class ProgramService {
 
-  static unsupportedBrapiUrl : string = 'BrAPI URL specified is not supported';
   static errorCreatingProgram : string = 'Error creating program';
   static duplicateProgramName: string = 'A program with the same name already exists';
   static duplicateProgramKey: string = 'A program with the same key already exists';
@@ -38,7 +37,7 @@ export class ProgramService {
       if (program.id === undefined) {
         ProgramDAO.create(program).then((biResponse) => {
           const result: any = biResponse.result;
-          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
           resolve(newProgram);
 
         }).catch((error) => {
@@ -46,8 +45,6 @@ export class ProgramService {
             error['errorMessage'] = this.duplicateProgramName;
           } else if (error.response && error.response.status === 409 && error.response.statusText === ProgramService.PROGRAM_KEY_IN_USE) {
             error['errorMessage'] = this.duplicateProgramKey;
-          } else if (error.response && error.response.status === 422) {
-            error['errorMessage'] = this.unsupportedBrapiUrl;
           } else {
             error['errorMessage'] = this.errorCreatingProgram;
           }
@@ -68,7 +65,7 @@ export class ProgramService {
       if (program.id) {
         ProgramDAO.update(program.id, program).then((biResponse) => {
           const result: any = biResponse.result;
-          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+          const newProgram = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
           resolve(newProgram);
 
         }).catch((error) => reject(error));
@@ -106,7 +103,7 @@ export class ProgramService {
 
         // Parse our programs into the vue programs param
         programs = biResponse.result.data.map((program: any) => {
-          return new Program(program.id, program.name, program.species.id, program.numUsers, program.brapiUrl, program.key);
+          return new Program(program.id, program.name, program.species.id, program.numUsers, program.key);
         });
 
         resolve([programs, biResponse.metadata]);
@@ -125,7 +122,7 @@ export class ProgramService {
 
       ProgramDAO.getOne(programId).then((biResponse) => {
         const result = biResponse.result;
-        const program = new Program(result.id, result.name, result.species.id, result.numUsers, result.brapiUrl, result.key);
+        const program = new Program(result.id, result.name, result.species.id, result.numUsers, result.key);
         resolve(program);
       }).catch((error) => reject(error));
 
