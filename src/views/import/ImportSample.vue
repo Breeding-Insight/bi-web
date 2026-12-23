@@ -101,8 +101,8 @@
           <b-table-column field="sample.brAPIObject.additionalInfo.germplasmName" label="Germplasm Name" v-slot="props" :th-attrs="(column) => ({scope:'col'})">
             {{ props.row.data.sample.brAPIObject.additionalInfo.germplasmName }}
           </b-table-column>
-          <b-table-column field="sample.brAPIObject.additionalInfo.obsUnitID" label="ObsUnitID" v-slot="props" :th-attrs="(column) => ({scope:'col'})">
-            {{ props.row.data.sample.brAPIObject.additionalInfo.obsUnitID }}
+          <b-table-column field="sample.brAPIObject.observationUnitDbId" label="ObsUnitID" v-slot="props" :th-attrs="(column) => ({scope:'col'})">
+            {{ props.row.data.sample.brAPIObject.observationUnitDbId }}
           </b-table-column>
           <b-table-column field="sample.brAPIObject.tissueType" label="Tissue" v-slot="props" :th-attrs="(column) => ({scope:'col'})">
             {{ props.row.data.sample.brAPIObject.tissueType }}
